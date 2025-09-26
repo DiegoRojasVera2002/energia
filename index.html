@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiWatt - Optimización Energética Inteligente</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="14" fill="url(#gradient1)"/>
+                        <path d="M12 10l8 6-8 6V10z" fill="white"/>
+                        <defs>
+                            <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#FF8C00"/>
+                                <stop offset="100%" style="stop-color:#2E8B57"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1>OptiWatt</h1>
+            </div>
+        </div>
+        <nav class="nav">
+            <button class="nav-btn active" data-module="dashboard">
+                <span class="nav-icon">📊</span>
+                Dashboard
+            </button>
+            <button class="nav-btn" data-module="inventory">
+                <span class="nav-icon">📦</span>
+                Inventario
+            </button>
+            <button class="nav-btn" data-module="chatbot">
+                <span class="nav-icon">🤖</span>
+                Ingesta IA
+            </button>
+            <button class="nav-btn" data-module="recommendations">
+                <span class="nav-icon">💡</span>
+                Recomendaciones
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Dashboard Module -->
+        <section id="dashboard" class="module active">
+            <h2 class="module-title">Dashboard - Analítica & Predicción</h2>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon consumption">⚡</div>
+                    <div class="kpi-content">
+                        <h3>Consumo Total</h3>
+                        <p class="kpi-value">1,247 kWh</p>
+                        <span class="kpi-change positive">-8.2% vs mes anterior</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon cost">💰</div>
+                    <div class="kpi-content">
+                        <h3>Costo Estimado</h3>
+                        <p class="kpi-value">S/ 423.50</p>
+                        <span class="kpi-change positive">-S/ 37.20</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon peak">📊</div>
+                    <div class="kpi-content">
+                        <h3>Pico Máximo</h3>
+                        <p class="kpi-value">3.2 kW</p>
+                        <span class="kpi-change neutral">Lunes 14:30</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon savings">🌱</div>
+                    <div class="kpi-content">
+                        <h3>Ahorro Potencial</h3>
+                        <p class="kpi-value">18%</p>
+                        <span class="kpi-change positive">S/ 76/mes</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon efficiency">⚡</div>
+                    <div class="kpi-content">
+                        <h3>Eficiencia Energética</h3>
+                        <p class="kpi-value">8.2</p>
+                        <span class="kpi-change positive">+0.5 vs mes anterior</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon trend">📈</div>
+                    <div class="kpi-content">
+                        <h3>Tendencia (3 meses)</h3>
+                        <p class="kpi-value">Bajando</p>
+                        <span class="kpi-change positive">-12% promedio</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon carbon">🌍</div>
+                    <div class="kpi-content">
+                        <h3>Huella de Carbono</h3>
+                        <p class="kpi-value">0.58 t</p>
+                        <span class="kpi-change positive">-0.08t vs anterior</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon temperature">🌡️</div>
+                    <div class="kpi-content">
+                        <h3>Factor Temperatura</h3>
+                        <p class="kpi-value">+15%</p>
+                        <span class="kpi-change neutral">Setiembre promedio</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-grid">
+                <div class="chart-card chart-card-wide">
+                    <div class="chart-header">
+                        <h3>🔮 Proyección Mensual - Time Series</h3>
+                        <div class="chart-controls">
+                            <span class="chart-period-indicator">Enero 2024 → Diciembre 2024</span>
+                        </div>
+                    </div>
+                    <canvas id="timeSeriesChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Predicción de Consumo</h3>
+                        <div class="chart-controls">
+                            <button class="chart-btn active" data-period="week">Semana</button>
+                            <button class="chart-btn" data-period="month">Mes</button>
+                        </div>
+                    </div>
+                    <canvas id="predictionChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Real vs Estimado</h3>
+                    </div>
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Picos de Consumo Diarios</h3>
+                    </div>
+                    <canvas id="peaksChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Insights -->
+            <div class="insights-card">
+                <h3>🧠 Insights Inteligentes</h3>
+                <div class="insights-list">
+                    <div class="insight-item">
+                        <span class="insight-icon">📈</span>
+                        <p>Se detecta que tu consumo aumenta un 20% los lunes por la mañana debido al uso de lavadora.</p>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">🌙</span>
+                        <p>Tu refrigerador consume más energía entre 2-6 AM. Considera revisar la temperatura configurada.</p>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">💡</span>
+                        <p>Los fines de semana tu consumo baja 15% - excelente uso eficiente del tiempo en casa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inventory Module -->
+        <section id="inventory" class="module">
+            <h2 class="module-title">Inventario de Dispositivos</h2>
+            <div class="inventory-controls">
+                <button class="btn-primary" onclick="openAddDevice()">+ Agregar Dispositivo</button>
+                <input type="text" class="search-input" placeholder="Buscar dispositivos...">
+            </div>
+            <div class="inventory-table-container">
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Imagen</th>
+                            <th>Nombre</th>
+                            <th>Modelo</th>
+                            <th>Vatios Reales</th>
+                            <th>Vatios Estimados</th>
+                            <th>Horario de Uso</th>
+                            <th>Categoría</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTableBody">
+                        <tr>
+                            <td><div class="device-image">📺</div></td>
+                            <td>Smart TV LG</td>
+                            <td>OLED55C1PSA</td>
+                            <td class="measured">120W</td>
+                            <td class="estimated">150W</td>
+                            <td>Lun-Dom 19:00-23:00</td>
+                            <td><span class="category entertainment">Entretenimiento</span></td>
+                            <td><button class="btn-edit">✏️</button></td>
+                        </tr>
+                        <tr>
+                            <td><div class="device-image">🧺</div></td>
+                            <td>Lavadora LG</td>
+                            <td>WM12KG</td>
+                            <td class="not-measured">-</td>
+                            <td class="estimated">800W</td>
+                            <td>Lun, Mié, Vie 14:00-16:00</td>
+                            <td><span class="category laundry">Lavandería</span></td>
+                            <td><button class="btn-edit">✏️</button></td>
+                        </tr>
+                        <tr>
+                            <td><div class="device-image">❄️</div></td>
+                            <td>Refrigerador Samsung</td>
+                            <td>RT32K5070S8</td>
+                            <td class="measured">180W</td>
+                            <td class="estimated">200W</td>
+                            <td>Lun-Dom 14:00-17:00	</td>
+                            <td><span class="category kitchen">Cocina</span></td>
+                            <td><button class="btn-edit">✏️</button></td>
+                        </tr>
+                        <tr>
+                            <td><div class="device-image">💻</div></td>
+                            <td>Laptop Dell</td>
+                            <td>Inspiron 15 3000</td>
+                            <td class="not-measured">-</td>
+                            <td class="estimated">65W</td>
+                            <td>Lun-Vie 08:00-18:00</td>
+                            <td><span class="category office">Oficina</span></td>
+                            <td><button class="btn-edit">✏️</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Chatbot Module -->
+        <section id="chatbot" class="module">
+            <h2 class="module-title">Ingesta de Inventario - IA Assistant</h2>
+            <div class="chatbot-container">
+                <div class="chatbot-header">
+                    <div class="bot-avatar">🤖</div>
+                    <div class="bot-info">
+                        <h3>OptiWatt AI</h3>
+                        <p>Asistente inteligente para inventario energético</p>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>¡Hola! Soy tu asistente energético. Puedo ayudarte a:</p>
+                            <ul>
+                                <li>📸 Identificar dispositivos por foto</li>
+                                <li>🔍 Buscar consumo de equipos por modelo</li>
+                                <li>📝 Registrar horarios de uso</li>
+                                <li>⚡ Calcular estimaciones de consumo</li>
+                            </ul>
+                            <p>¿En qué te puedo ayudar hoy?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="chat-upload">
+                        <label for="photoUpload" class="upload-btn">
+                            📷 Subir Foto
+                            <input type="file" id="photoUpload" accept="image/*" style="display: none;">
+                        </label>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Escribe tu mensaje o sube una foto del dispositivo...">
+                        <button id="sendBtn" class="send-btn">🚀</button>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="quick-action" onclick="addQuickMessage('Quiero agregar mi aire acondicionado')">
+                        ❄️ Aire Acondicionado
+                    </button>
+                    <button class="quick-action" onclick="addQuickMessage('Tengo una lavadora nueva')">
+                        🧺 Lavadora
+                    </button>
+                    <button class="quick-action" onclick="addQuickMessage('Agregar microondas')">
+                        🍽️ Microondas
+                    </button>
+                    <button class="quick-action" onclick="addQuickMessage('¿Cuánto consume mi TV?')">
+                        📺 Televisor
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommendations Module -->
+        <section id="recommendations" class="module">
+            <h2 class="module-title">Recomendaciones Inteligentes</h2>
+
+            <div class="recommendations-grid">
+                <!-- Behavior Optimization -->
+                <div class="recommendation-card priority-high">
+                    <div class="rec-header">
+                        <div class="rec-icon behavior">🕐</div>
+                        <div class="rec-type">Optimización de Horarios</div>
+                        <div class="rec-savings">Ahorro: S/ 25/mes</div>
+                    </div>
+                    <h3>Cambia el horario de tu lavadora</h3>
+                    <p>Has estado usando la lavadora al mediodía (12pm). Si la usas entre 11pm y 3am, podrías ahorrar <strong>S/ 25 al mes</strong>, ya que ese horario usa energía hidroeléctrica más barata.</p>
+                    <div class="rec-actions">
+                        <button class="btn-accept">✅ Programar Recordatorio</button>
+                        <button class="btn-dismiss">❌ Descartar</button>
+                    </div>
+                </div>
+
+                <!-- Device Replacement -->
+                <div class="recommendation-card priority-medium">
+                    <div class="rec-header">
+                        <div class="rec-icon replacement">🔄</div>
+                        <div class="rec-type">Reemplazo de Dispositivo</div>
+                        <div class="rec-savings">ROI: 4 meses</div>
+                    </div>
+                    <h3>Actualiza tu licuadora</h3>
+                    <p>Se detecta que tu licuadora Oster 800W consume mucho en tu franja de 7–9am. El modelo <strong>Philips ProBlend de S/180</strong> consume 15% menos energía, con un ahorro de <strong>S/15 por mes</strong>. Retorno de inversión en 4 meses.</p>
+                    <div class="rec-comparison">
+                        <div class="comparison-item current">
+                            <span>Actual:</span>
+                            <span>Oster 800W - S/120</span>
+                        </div>
+                        <div class="comparison-item recommended">
+                            <span>Recomendado:</span>
+                            <span>Philips ProBlend - S/180</span>
+                        </div>
+                    </div>
+                    <div class="rec-actions">
+                        <button class="btn-accept">🛒 Ver Producto</button>
+                        <button class="btn-dismiss">❌ No Interesa</button>
+                    </div>
+                </div>
+
+                <!-- Anomaly Alert -->
+                <div class="recommendation-card priority-urgent">
+                    <div class="rec-header">
+                        <div class="rec-icon alert">⚠️</div>
+                        <div class="rec-type">Alerta de Consumo</div>
+                        <div class="rec-savings">Urgente</div>
+                    </div>
+                    <h3>Refrigerador con consumo anómalo</h3>
+                    <p>El refrigerador ha incrementado su consumo en <strong>30%</strong> respecto al promedio. Podría requerir mantenimiento de motor/condensador. Recomendamos revisión técnica.</p>
+                    <div class="rec-timeline">
+                        <div class="timeline-item">
+                            <span>Consumo Normal:</span>
+                            <span>180W promedio</span>
+                        </div>
+                        <div class="timeline-item">
+                            <span>Consumo Actual:</span>
+                            <span>234W (+30%)</span>
+                        </div>
+                    </div>
+                    <div class="rec-actions">
+                        <button class="btn-accept">📞 Contactar Técnico</button>
+                        <button class="btn-dismiss">📋 Marcar como Revisado</button>
+                    </div>
+                </div>
+
+                <!-- Energy Efficiency -->
+                <div class="recommendation-card priority-low">
+                    <div class="rec-header">
+                        <div class="rec-icon efficiency">💡</div>
+                        <div class="rec-type">Eficiencia Energética</div>
+                        <div class="rec-savings">Ahorro: S/ 12/mes</div>
+                    </div>
+                    <h3>Optimiza la temperatura del aire acondicionado</h3>
+                    <p>Tu aire acondicionado está configurado a 18°C. Subir la temperatura a 22°C puede reducir el consumo en <strong>25%</strong> manteniendo el confort.</p>
+                    <div class="rec-actions">
+                        <button class="btn-accept">🌡️ Ajustar Temperatura</button>
+                        <button class="btn-dismiss">❌ Mantener Actual</button>
+                    </div>
+                </div>
+
+                <!-- Smart Automation -->
+                <div class="recommendation-card priority-medium">
+                    <div class="rec-header">
+                        <div class="rec-icon automation">🏠</div>
+                        <div class="rec-type">Automatización Inteligente</div>
+                        <div class="rec-savings">Ahorro: S/ 18/mes</div>
+                    </div>
+                    <h3>Automatiza tus dispositivos</h3>
+                    <p>Conecta <strong>smart plugs</strong> a tu TV y laptop para programar apagado automático. Evita el consumo fantasma que representa <strong>8%</strong> de tu factura.</p>
+                    <div class="rec-actions">
+                        <button class="btn-accept">🛒 Ver Smart Plugs</button>
+                        <button class="btn-dismiss">📚 Más Info</button>
+                    </div>
+                </div>
+
+                <!-- Solar Opportunity -->
+                <div class="recommendation-card priority-low">
+                    <div class="rec-header">
+                        <div class="rec-icon solar">☀️</div>
+                        <div class="rec-type">Energía Solar</div>
+                        <div class="rec-savings">ROI: 3.5 años</div>
+                    </div>
+                    <h3>Considera paneles solares</h3>
+                    <p>Con tu consumo promedio de <strong>1,247 kWh/mes</strong>, un sistema solar de 3kW puede cubrir 70% de tu demanda. Inversión inicial: S/12,000, ahorro anual: S/3,400.</p>
+                    <div class="rec-actions">
+                        <button class="btn-accept">☀️ Cotizar Sistema</button>
+                        <button class="btn-dismiss">📊 Ver Simulación</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
